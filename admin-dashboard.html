@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Coffee Haven</title>
+  <style>
+    body {font-family: Poppins, sans-serif; background:#f6f2ee; margin:0; padding:30px;}
+    h1 {color:#3a2f2f; text-align:center;}
+    table {width:100%; border-collapse:collapse; margin-top:20px; background:white; border-radius:10px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,0.1);}    
+    th, td {padding:14px; text-align:left; border-bottom:1px solid #ddd;}
+    th {background:#3a2f2f; color:white;}
+    tr:hover {background:#f1e9e3;}
+    .btn-selesai {
+      padding:8px 14px; background:#b35c00; color:white; border:none;
+      border-radius:6px; cursor:pointer; font-weight:600;
+    }
+    .btn-clear {
+      margin-top:20px; padding:10px 20px; background:#a30000; color:white;
+      border:none; border-radius:8px; cursor:pointer; font-weight:600;
+      display:block; margin-left:auto; margin-right:auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Admin Dashboard - Daftar Pesanan</h1>
+
+  <div style="text-align:center; margin-top:10px;">
+    <a href="index.html" style="padding:10px 20px; background:#3a2f2f; color:white; border-radius:8px; text-decoration:none; font-weight:600;">Kembali ke Halaman Utama</a>
+  </div>
+
+  <table id="tabelPesanan">
+    <thead>
+      <tr>
+        <th>Menu</th>
+        <th>Harga</th>
+        <th>Meja</th>
+        <th>Waktu</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <button class="btn-clear" onclick="hapusSemuaPesanan()">Hapus Semua Pesanan</button>
+
+  <script>
+    function loadPesanan() {
+      const data = JSON.parse(localStorage.getItem("pesananAdmin")) || [];
+      const tbody = document.querySelector("#tabelPesanan tbody");
+      tbody.innerHTML = "";
+
+      data.forEach((p, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${p.menu}</td>
+          <td>Rp ${p.harga}</td>
+          <td>Meja ${p.meja}</td>
+          <td>${p.waktu}</td>
+          <td><button class="btn-selesai" onclick="hapusPesanan(${index})">Selesai</button></td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function hapusPesanan(index) {
+      let data = JSON.parse(localStorage.getItem("pesananAdmin")) || [];
+      data.splice(index, 1);
+      localStorage.setItem("pesananAdmin", JSON.stringify(data));
+      loadPesanan();
+    }
+
+    function hapusSemuaPesanan() {
+      if (confirm("Hapus semua pesanan?")) {
+        localStorage.removeItem("pesananAdmin");
+        loadPesanan();
+      }
+    }
+
+    // Load saat halaman dibuka
+    loadPesanan();
+  </script>
+
+</body>
+</html>

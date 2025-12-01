@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Haven</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f6f2ee;
+      color: #3a2f2f;
+    }
+    header {
+      background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+    header h1 {
+      font-size: 4rem;
+      margin: 0;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.4);
+    }
+    header p {
+      font-size: 1.3rem;
+      margin-top: 10px;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.4);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(6px);
+      color: white;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+    }
+    .section {
+      padding: 70px 10%;
+    }
+    .about {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    .about img {
+      width: 45%;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #3a2f2f;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+
+    <div class="logo">Coffee Haven</div>
+  <div class="menu-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <div class="auth-buttons">
+    <a href="login-pelanggan.html" 
+       class="btn-login" 
+       style="margin-right:10px; padding:8px 16px; background:#ffffffaa; border-radius:6px; color:#3a2f2f; font-weight:600; text-decoration:none;">
+       Login Pelanggan
+    </a>
+
+    <a href="login-admin.html" 
+       class="btn-login" 
+       style="padding:8px 16px; background:#ffdd99; border-radius:6px; color:#3a2f2f; font-weight:600; text-decoration:none;">
+       Login Admin
+    </a>
+  </div>
+  </nav>
+
+  <header>
+    <h1>Fresh Coffee, Fresh Day</h1>
+    <p>Experience the finest brews and cozy ambience.</p>
+  </header>
+
+  <section id="about" class="section about">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Coffee Shop" />
+    <div>
+      <h2>About Us</h2>
+      <p>Kami menyajikan kopi pilihan dengan kualitas terbaik dan suasana nyaman. Coffee Haven hadir untuk menjadi tempat bersantai, bekerja, dan menikmati waktu Anda.</p>
+    </div>
+  </section>
+
+  <section id="menu" class="section">
+    <h2>Our Menu</h2><br>
+    <div class="menu">
+      <!-- Coffee -->
+      <div class="card">
+        <img src="https://pixabay.com/id/images/search/cafe%20latte" alt="Latte" />
+        <h3>Latte</h3>
+        <p>Rp 28.000</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Cappuccino" />
+        <h3>Cappuccino</h3>
+        <p>Rp 30.000</p>
+      </div>
+      <div class="card">
+        <img src="https://www.bitkaorigin.com/assets/myback/js/elFinder/files/bitka-mochaccino-perpaduan-espresso-susu-dan-coklat-yang-nikmat-image.jpg" alt="Mocha" />
+        <h3>Mocha</h3>
+        <p>Rp 32.000</p>
+      </div>
+
+      <!-- Pastries -->
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=80" alt="Croissant" />
+        <h3>Croissant</h3>
+        <p>Rp 22.000</p>
+      </div>
+      <div class="card">
+        <img src="https://thebusybaker.ca/wp-content/uploads/2020/07/blueberry-muffins-fb-ig-7-scaled.jpg" alt="Blueberry Muffin" />
+        <h3>Blueberry Muffin</h3>
+        <p>Rp 20.000</p>
+      </div>
+      <div class="card">
+        <img src="https://www.spicebangla.com/wp-content/uploads/2024/04/chocolate-cake-1.jpg" alt="Chocolate Cake" />
+        <h3>Chocolate Cake Slice</h3>
+        <p>Rp 26.000</p>
+      </div>
+
+      <!-- Teas -->
+      <div class="card">
+        <img src="https://gimmedelicious.com/wp-content/uploads/2018/03/Iced-Matcha-Latte2.jpg" alt="Matcha Tea" />
+        <h3>Matcha Tea</h3>
+        <p>Rp 25.000</p>
+      </div>
+      <div class="card">
+        <img src="https://static.promediateknologi.id/crop/0x0:0x0/0x0/webp/photo/p2/82/2025/11/01/earl-grey-tea-171949351.jpg" alt="Earl Grey Tea" />
+        <h3>Earl Grey Tea</h3>
+        <p>Rp 24.000</p>
+      </div>
+      <div class="card">
+        <img src="https://www.throughthefibrofog.com/wp-content/uploads/2023/04/lemongrass-ginger-tea-6.jpg" alt="Lemongrass Tea" />
+        <h3>Lemongrass Tea</h3>
+        <p>Rp 23.000</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <p>Email: coffeehaven@example.com</p>
+    <p>Instagram: @coffeehaven</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Coffee Haven. All rights reserved.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemesanan Pelanggan</title>
+  <style>
+    body {font-family: Poppins, sans-serif; background:#f6f2ee; padding:40px;}
+    h2 {color:#3a2f2f;}
+    .menu-item {margin:10px 0; padding:10px; background:white; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+    button {
+      padding:12px 20px; background:#3a2f2f; color:white;
+      border:none; border-radius:8px; cursor:pointer; font-weight:600;
+      margin-top:20px;
+    }
+    select, input {width:100%; padding:12px; border-radius:8px; border:1px solid #ccc;}
+  </style>
+</head>
+<body>
+
+  <h2>Pilih Menu</h2>
+
+  <select id="menu">
+    <option value="Latte - 28000">Latte (Rp 28.000)</option>
+    <option value="Cappuccino - 30000">Cappuccino (Rp 30.000)</option>
+    <option value="Mocha - 32000">Mocha (Rp 32.000)</option>
+    <option value="Croissant - 22000">Croissant (Rp 22.000)</option>
+    <option value="Blueberry Muffin - 20000">Blueberry Muffin (Rp 20.000)</option>
+    <option value="Matcha Tea - 25000">Matcha Tea (Rp 25.000)</option>
+  </select>
+
+  <h2>Pilih Nomor Meja</h2>
+  <input type="number" id="meja" placeholder="Masukkan nomor meja" min="1">
+
+  <!-- BUTTON KONFIRMASI -->
+  <button onclick="konfirmasiPesanan()">Konfirmasi Pesanan</button>
+
+  <script>
+    function konfirmasiPesanan() {
+      const menu = document.getElementById('menu').value;
+      const meja = document.getElementById('meja').value;
+
+      if (meja === "") {
+        alert("Silakan masukkan nomor meja!");
+        return;
+      }
+
+      // Pisahkan nama menu dan harga
+      const [namaMenu, harga] = menu.split(" - ");
+
+      let pesanan = {
+        menu: namaMenu,
+        harga: harga,
+        meja: meja,
+        waktu: new Date().toLocaleString()
+      };
+
+      // Ambil pesanan lama admin
+      let dataAdmin = JSON.parse(localStorage.getItem("pesananAdmin")) || [];
+
+      // Tambahkan pesanan baru
+      dataAdmin.push(pesanan);
+
+      // Simpan kembali
+      localStorage.setItem("pesananAdmin", JSON.stringify(dataAdmin));
+
+      alert("Pesanan berhasil dikonfirmasi!");
+    }
+  </script>
+
+  <div style="margin:20px;">
+  <a href="index.html" 
+   style="
+     position:fixed;
+     top:20px;
+     left:20px;
+     padding:10px 18px;
+     background:#3a2f2f;
+     color:white;
+     border-radius:8px;
+     text-decoration:none;
+     font-weight:600;
+     box-shadow:0 4px 10px rgba(0,0,0,0.2);
+   ">
+   ⬅ Kembali
+</a>
+</div>
+
+
+</body>
+</html>
